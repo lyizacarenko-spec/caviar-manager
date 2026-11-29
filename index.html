@@ -176,20 +176,21 @@ body::before{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%
 @keyframes koi-swim2{0%{transform:translateX(0) translateY(0) rotate(-8deg)}25%{transform:translateX(-28vw) translateY(12px) rotate(4deg)}50%{transform:translateX(-56vw) translateY(-10px) rotate(-8deg)}75%{transform:translateX(-84vw) translateY(10px) rotate(4deg)}100%{transform:translateX(-118vw) translateY(0) rotate(-8deg)}}
 .hdr,.wrap{position:relative;z-index:1}
 /* 🍂 ОСІННІЙ ДЕКОР — листочки в кутах */
-.leaf{position:fixed;z-index:40;pointer-events:none;font-size:30px;user-select:none;opacity:.9}
-.leaf.ltl{top:4px;left:6px;transform:rotate(-15deg)}
-.leaf.ltr{top:4px;right:6px;transform:rotate(20deg)}
-.leaf.lbl{bottom:6px;left:6px;transform:rotate(25deg)}
-.leaf.lbr{bottom:6px;right:6px;transform:rotate(-20deg)}
-.leaf.ltl2{top:36px;left:38px;font-size:20px;transform:rotate(30deg);opacity:.7}
-.leaf.ltr2{top:36px;right:38px;font-size:20px;transform:rotate(-25deg);opacity:.7}
-/* падаючі листочки */
-.leaf-fall{position:fixed;z-index:38;pointer-events:none;font-size:22px;top:-40px;opacity:.8;user-select:none}
-.leaf-fall.f1{left:12%;animation:fall 11s linear infinite}
-.leaf-fall.f2{left:38%;font-size:18px;animation:fall 14s linear infinite 4s}
-.leaf-fall.f3{left:62%;font-size:26px;animation:fall 13s linear infinite 7s}
-.leaf-fall.f4{left:85%;font-size:20px;animation:fall 10s linear infinite 2s}
-@keyframes fall{0%{transform:translateY(0) rotate(0) translateX(0)}25%{transform:translateY(25vh) rotate(90deg) translateX(20px)}50%{transform:translateY(50vh) rotate(180deg) translateX(-15px)}75%{transform:translateY(75vh) rotate(270deg) translateX(18px)}100%{transform:translateY(105vh) rotate(360deg) translateX(0)}}
+/* ❄️ Сніжинки */
+.snow-layer{position:fixed;inset:0;z-index:38;pointer-events:none;overflow:hidden}
+.snow-layer .flake{position:absolute;top:-24px;color:#fff;text-shadow:0 1px 3px rgba(120,150,180,.5);user-select:none;animation:snow-fall linear infinite}
+@keyframes snow-fall{0%{transform:translateY(-24px) translateX(0) rotate(0)}100%{transform:translateY(105vh) translateX(var(--drift,20px)) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.snow-layer .flake{animation:none;display:none}}
+/* 🎅 Дід Мороз */
+#santa{position:fixed;left:10px;bottom:10px;width:88px;height:102px;z-index:55;cursor:pointer}
+.santa-in{width:100%;height:100%;transform:translateY(140%);transition:transform .65s cubic-bezier(.2,.9,.3,1.15)}
+.santa-in.in{transform:none}
+#santa svg{display:block;overflow:visible;filter:drop-shadow(rgba(0,0,0,.18) 0 3px 6px)}
+.santa-arm{transform-origin:96px 80px;animation:santa-wave 1s ease-in-out infinite}
+@keyframes santa-wave{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(26deg)}}
+#santa-bubble{position:fixed;left:0;top:0;z-index:56;white-space:nowrap;background:#fff;border:2px solid #e13a26;color:#c0281a;font-weight:800;font-size:.85rem;padding:5px 12px;border-radius:14px;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .25s,transform .25s;pointer-events:none}
+#santa-bubble.show{opacity:1;transform:none}
+@media print{#santa,#santa-bubble,.snow-layer{display:none!important}}
 /* банер настрою */
 .mood{background:linear-gradient(135deg,#8a3a0a,#c25010 55%,#e8870f);border:1px solid #ffa94d;border-radius:16px;padding:14px 16px;margin-bottom:12px;text-align:center;box-shadow:0 3px 16px rgba(140,60,10,.25)}
 .mood-t{font-size:15px;font-weight:800;color:#fff5e6;text-shadow:0 1px 3px rgba(0,0,0,.3)}
@@ -228,17 +229,36 @@ body::before{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%
 <div class="koi k6">🐟</div>
 <div class="koi k7">🐠</div>
 <div class="koi k8">🐟</div>
-<!-- 🍂 Осінній декор — листочки в кутах -->
-<div class="leaf ltl">🍁</div>
-<div class="leaf ltr">🍂</div>
-<div class="leaf lbl">🍂</div>
-<div class="leaf lbr">🍁</div>
-<div class="leaf ltl2">🍂</div>
-<div class="leaf ltr2">🍁</div>
-<div class="leaf-fall f1">🍁</div>
-<div class="leaf-fall f2">🍂</div>
-<div class="leaf-fall f3">🍁</div>
-<div class="leaf-fall f4">🍂</div>
+<!-- ❄️ Новорічний декор — сніжинки + Дід Мороз -->
+<div class="snow-layer" id="snowLayer"></div>
+<div id="santa" title="Хо-хо-хо!" onclick="santaClick()">
+  <div class="santa-in" id="santa-in">
+  <svg viewBox="0 0 112 130" width="88" height="102">
+    <rect x="8" y="78" width="16" height="50" rx="8" fill="#e13a26"></rect>
+    <circle cx="16" cy="124" r="8" fill="#fff" stroke="#b9c9d8"></circle>
+    <path d="M18 130 V88 Q18 70 36 68 H74 Q92 70 92 88 V130 Z" fill="#e13a26"></path>
+    <rect x="50" y="70" width="10" height="60" fill="#fff" stroke="#b9c9d8" stroke-width="1"></rect>
+    <rect x="18" y="104" width="74" height="10" fill="#2b2b2b"></rect>
+    <rect x="48" y="102" width="14" height="14" rx="2" fill="#f4c542"></rect>
+    <rect x="52" y="106" width="6" height="6" fill="#2b2b2b"></rect>
+    <g class="santa-arm">
+      <rect x="88" y="36" width="16" height="48" rx="8" fill="#e13a26"></rect>
+      <rect x="86" y="46" width="20" height="9" rx="4" fill="#fff" stroke="#b9c9d8"></rect>
+      <circle cx="96" cy="31" r="9" fill="#fff" stroke="#b9c9d8"></circle>
+    </g>
+    <circle cx="55" cy="46" r="18" fill="#f6cba8"></circle>
+    <path d="M37 50 Q36 84 55 88 Q74 84 73 50 Q64 62 55 60 Q46 62 37 50Z" fill="#fff" stroke="#b9c9d8"></path>
+    <path d="M43 57 Q55 51 67 57 Q60 65 55 61 Q50 65 43 57Z" fill="#fff" stroke="#b9c9d8"></path>
+    <circle cx="55" cy="54" r="3.4" fill="#f09a8a"></circle>
+    <circle cx="48" cy="47" r="2" fill="#2c2218"></circle><circle cx="62" cy="47" r="2" fill="#2c2218"></circle>
+    <circle cx="44" cy="52" r="3" fill="#f08a80" opacity=".45"></circle><circle cx="66" cy="52" r="3" fill="#f08a80" opacity=".45"></circle>
+    <path d="M36 36 Q36 10 58 8 Q72 8 82 24 Q70 20 74 36 Z" fill="#e13a26"></path>
+    <rect x="33" y="31" width="44" height="10" rx="5" fill="#fff" stroke="#b9c9d8"></rect>
+    <circle cx="82" cy="24" r="6" fill="#fff" stroke="#b9c9d8"></circle>
+  </svg>
+  </div>
+</div>
+<div id="santa-bubble"></div>
 <div class="hdr">
   <h1>🐟 Помічник менеджера</h1>
   <p>Ikorka Shop — твій інструмент продажів</p>
@@ -1228,6 +1248,75 @@ updateIndepCountdown();
   build();
   let t;
   window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(build,200);});
+})();
+
+// ❄️🎅 Новорічний декор — сніжинки, Дід Мороз, Jingle Bells
+(function initWinter(){
+  // --- Сніжинки ---
+  const layer=document.getElementById('snowLayer');
+  if(layer){
+    const glyphs=['❄','❅','❆','•'];
+    const N=Math.min(40, Math.round(window.innerWidth/14));
+    for(let i=0;i<N;i++){
+      const f=document.createElement('span');
+      f.className='flake';
+      f.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+      const size=8+Math.random()*16;
+      f.style.left=(Math.random()*100)+'vw';
+      f.style.fontSize=size+'px';
+      f.style.opacity=(0.4+Math.random()*0.5).toFixed(2);
+      f.style.setProperty('--drift',(Math.random()*80-40).toFixed(0)+'px');
+      f.style.animationDuration=(7+Math.random()*9).toFixed(1)+'s';
+      f.style.animationDelay=(-Math.random()*12).toFixed(1)+'s';
+      layer.appendChild(f);
+    }
+  }
+  // --- Дід Мороз: виїзд + клік ---
+  const santa=document.getElementById('santa'), sIn=document.getElementById('santa-in'), bubble=document.getElementById('santa-bubble');
+  if(santa&&sIn){
+    setTimeout(()=>sIn.classList.add('in'), 900);
+  }
+  const phrases=['Хо-хо-хо! З наступаючим! ❄️','З Новим роком! 🎄','Гарних продажів! 🎁','Свята вже близько! ✨'];
+  function showBubble(txt){
+    if(!bubble)return;
+    bubble.textContent=txt;
+    const r=santa.getBoundingClientRect();
+    bubble.style.left=(r.left+r.width-10)+'px';
+    bubble.style.top=(r.top-6)+'px';
+    bubble.classList.add('show');
+    clearTimeout(showBubble._t);
+    showBubble._t=setTimeout(()=>bubble.classList.remove('show'),2600);
+  }
+  // --- Jingle Bells (Web Audio) ---
+  let actx=null;
+  function tone(freq,start,dur){
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type='triangle'; o.frequency.value=freq;
+    o.connect(g); g.connect(actx.destination);
+    const t0=actx.currentTime+start;
+    g.gain.setValueAtTime(0,t0);
+    g.gain.linearRampToValueAtTime(0.18,t0+0.02);
+    g.gain.exponentialRampToValueAtTime(0.001,t0+dur);
+    o.start(t0); o.stop(t0+dur+0.02);
+  }
+  function playJingle(){
+    try{
+      actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+      if(actx.state==='suspended')actx.resume();
+      const E=659.25,G=783.99,C=523.25,D=587.33,F=698.46;
+      // Jingle Bells — перша фраза
+      const notes=[[E,.3],[E,.3],[E,.6],[E,.3],[E,.3],[E,.6],[E,.3],[G,.3],[C,.45],[D,.15],[E,1.2],
+                   [F,.3],[F,.3],[F,.45],[F,.15],[F,.3],[E,.3],[E,.3],[E,.15],[E,.15],[E,.3],[D,.3],[D,.3],[E,.3],[D,.6],[G,.6]];
+      let t=0;
+      notes.forEach(([f,d])=>{tone(f,t,d*0.92);t+=d;});
+    }catch(e){}
+  }
+  window.santaClick=function(){
+    showBubble(phrases[Math.floor(Math.random()*phrases.length)]);
+    playJingle();
+  };
+  // облачко з привітанням при появі
+  if(santa)setTimeout(()=>showBubble('Хо-хо-хо! З наступаючим! ❄️'), 1700);
 })();
 </script>
 </body>
