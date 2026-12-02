@@ -7,7 +7,12 @@
 <title>Ikorka Shop — Помічник менеджера</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff5ef;min-height:100vh;color:#2a1a12}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(180deg,#1a2a5e 0%,#2a3f7a 45%,#3a5693 100%);background-attachment:fixed;min-height:100vh;color:#2a1a12}
+/* 🌙 Місяць */
+.xmas-moon{position:fixed;top:60px;right:28px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffef0,#ffe9a8);box-shadow:0 0 40px rgba(255,235,170,.6);z-index:1;pointer-events:none}
+/* 🌲 Силуети ялинок понизу */
+.xmas-trees{position:fixed;bottom:0;left:0;right:0;height:90px;z-index:1;pointer-events:none}
+@media print{.xmas-moon,.xmas-trees{display:none!important}}
 .hdr{background:#fff;border-bottom:1px solid #f2d0bc;padding:14px 20px;text-align:center;position:sticky;top:0;z-index:100}
 .hdr h1{font-size:19px;font-weight:700;color:#c32119}
 .hdr p{font-size:11px;color:#b0806a;margin-top:2px}
@@ -20,6 +25,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .btn.fish{background:linear-gradient(135deg,#e6fff2,#d6ffe8);border:2px solid #2e9e5b;color:#1e7a45}
 .btn.full{grid-column:span 2}
 .btn.vibe{background:linear-gradient(135deg,#c32119,#f43313);border-color:#c32119;color:#fff}
+.btn.info-btn{background:linear-gradient(135deg,#2b6cb0,#1f4f85);border-color:#1f4f85;color:#fff}
 .motd{background:linear-gradient(135deg,#fff0e6,#ffe6d6);border:1px solid #ffcfb0;border-radius:14px;padding:14px;margin-top:12px;text-align:center}
 .motd-t{font-size:15px;font-weight:700;color:#c32119}
 .motd-s{font-size:11px;color:#a5745e;margin-top:4px}
@@ -182,15 +188,24 @@ body::before{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%
 @keyframes snow-fall{0%{transform:translateY(-24px) translateX(0) rotate(0)}100%{transform:translateY(105vh) translateX(var(--drift,20px)) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.snow-layer .flake{animation:none;display:none}}
 /* 🎅 Дід Мороз */
-#santa{position:fixed;left:10px;bottom:10px;width:88px;height:102px;z-index:55;cursor:pointer}
-.santa-in{width:100%;height:100%;transform:translateY(140%);transition:transform .65s cubic-bezier(.2,.9,.3,1.15)}
-.santa-in.in{transform:none}
-#santa svg{display:block;overflow:visible;filter:drop-shadow(rgba(0,0,0,.18) 0 3px 6px)}
+/* 🎄 Бічний новорічний декор — тільки широкі екрани */
+.side-deco{position:fixed;top:0;bottom:0;width:150px;z-index:2;pointer-events:none;display:none;overflow:hidden}
+.side-deco.left{left:0}.side-deco.right{right:0}
+.side-deco span{position:absolute;user-select:none}
+@media(min-width:1100px){.side-deco{display:block}}
+@media(prefers-reduced-motion:reduce){.side-deco span{animation:none}}
+/* 🎅 Дід Мороз */
+#santa{position:fixed;left:10px;bottom:10px;width:80px;height:93px;z-index:55;cursor:pointer}
+#santa svg{display:block;filter:drop-shadow(rgba(0,0,0,.18) 0 3px 6px)}
 .santa-arm{transform-origin:96px 80px;animation:santa-wave 1s ease-in-out infinite}
 @keyframes santa-wave{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(26deg)}}
 #santa-bubble{position:fixed;left:0;top:0;z-index:56;white-space:nowrap;background:#fff;border:2px solid #e13a26;color:#c0281a;font-weight:800;font-size:.85rem;padding:5px 12px;border-radius:14px;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .25s,transform .25s;pointer-events:none}
 #santa-bubble.show{opacity:1;transform:none}
-@media print{#santa,#santa-bubble,.snow-layer{display:none!important}}
+#xmas-music{position:fixed;right:12px;bottom:12px;z-index:57;width:44px;height:44px;border-radius:50%;border:2px solid #e13a26;background:#fff;color:#c0281a;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:transform .15s}
+#xmas-music:hover{transform:scale(1.08)}
+#xmas-music.playing{background:#e13a26;color:#fff;animation:xmas-pulse 1s ease-in-out infinite}
+@keyframes xmas-pulse{0%,100%{box-shadow:0 2px 8px rgba(225,58,38,.4)}50%{box-shadow:0 2px 16px rgba(225,58,38,.8)}}
+@media print{.snow-layer,#xmas-music{display:none!important}}
 /* банер настрою */
 .mood{background:linear-gradient(135deg,#8a3a0a,#c25010 55%,#e8870f);border:1px solid #ffa94d;border-radius:16px;padding:14px 16px;margin-bottom:12px;text-align:center;box-shadow:0 3px 16px rgba(140,60,10,.25)}
 .mood-t{font-size:15px;font-weight:800;color:#fff5e6;text-shadow:0 1px 3px rgba(0,0,0,.3)}
@@ -230,39 +245,25 @@ body::before{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%
 <div class="koi k7">🐠</div>
 <div class="koi k8">🐟</div>
 <!-- ❄️ Новорічний декор — сніжинки + Дід Мороз -->
+<div class="xmas-moon"></div>
+<svg class="xmas-trees" viewBox="0 0 1200 90" preserveAspectRatio="none">
+  <g fill="#14224d" opacity=".92">
+    <!-- верхівка зверху (малий y), основа знизу -->
+    <polygon points="80,30 52,62 108,62"/><polygon points="80,46 58,82 102,82"/>
+    <polygon points="240,40 214,82 266,82"/>
+    <polygon points="430,26 392,66 468,66"/><polygon points="430,44 400,82 460,82"/>
+    <polygon points="650,38 624,82 676,82"/>
+    <polygon points="860,30 818,66 902,66"/><polygon points="860,48 828,82 892,82"/>
+    <polygon points="1050,36 1020,82 1080,82"/>
+    <polygon points="1160,42 1134,82 1186,82"/>
+  </g>
+  <rect x="0" y="80" width="1200" height="10" fill="#14224d"/>
+</svg>
 <div class="snow-layer" id="snowLayer"></div>
-<div id="santa" title="Хо-хо-хо!" onclick="santaClick()">
-  <div class="santa-in" id="santa-in">
-  <svg viewBox="0 0 112 130" width="88" height="102">
-    <rect x="8" y="78" width="16" height="50" rx="8" fill="#e13a26"></rect>
-    <circle cx="16" cy="124" r="8" fill="#fff" stroke="#b9c9d8"></circle>
-    <path d="M18 130 V88 Q18 70 36 68 H74 Q92 70 92 88 V130 Z" fill="#e13a26"></path>
-    <rect x="50" y="70" width="10" height="60" fill="#fff" stroke="#b9c9d8" stroke-width="1"></rect>
-    <rect x="18" y="104" width="74" height="10" fill="#2b2b2b"></rect>
-    <rect x="48" y="102" width="14" height="14" rx="2" fill="#f4c542"></rect>
-    <rect x="52" y="106" width="6" height="6" fill="#2b2b2b"></rect>
-    <g class="santa-arm">
-      <rect x="88" y="36" width="16" height="48" rx="8" fill="#e13a26"></rect>
-      <rect x="86" y="46" width="20" height="9" rx="4" fill="#fff" stroke="#b9c9d8"></rect>
-      <circle cx="96" cy="31" r="9" fill="#fff" stroke="#b9c9d8"></circle>
-    </g>
-    <circle cx="55" cy="46" r="18" fill="#f6cba8"></circle>
-    <path d="M37 50 Q36 84 55 88 Q74 84 73 50 Q64 62 55 60 Q46 62 37 50Z" fill="#fff" stroke="#b9c9d8"></path>
-    <path d="M43 57 Q55 51 67 57 Q60 65 55 61 Q50 65 43 57Z" fill="#fff" stroke="#b9c9d8"></path>
-    <circle cx="55" cy="54" r="3.4" fill="#f09a8a"></circle>
-    <circle cx="48" cy="47" r="2" fill="#2c2218"></circle><circle cx="62" cy="47" r="2" fill="#2c2218"></circle>
-    <circle cx="44" cy="52" r="3" fill="#f08a80" opacity=".45"></circle><circle cx="66" cy="52" r="3" fill="#f08a80" opacity=".45"></circle>
-    <path d="M36 36 Q36 10 58 8 Q72 8 82 24 Q70 20 74 36 Z" fill="#e13a26"></path>
-    <rect x="33" y="31" width="44" height="10" rx="5" fill="#fff" stroke="#b9c9d8"></rect>
-    <circle cx="82" cy="24" r="6" fill="#fff" stroke="#b9c9d8"></circle>
-  </svg>
-  </div>
-</div>
-<div id="santa-bubble"></div>
-<div class="hdr">
-  <h1>🐟 Помічник менеджера</h1>
-  <p>Ikorka Shop — твій інструмент продажів</p>
-</div>
+<button id="xmas-music" onclick="toggleXmasMusic()" title="Новорічна музика">🔔</button>
+<div class="side-deco left" id="sideL"></div>
+<div class="side-deco right" id="sideR"></div>
+
 <div class="wrap">
 
   <div id="mainMenu">
@@ -275,19 +276,28 @@ body::before{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%
       <div class="mood-bf">🔥 ЗНИЖКИ АКТИВНІ</div>
     </div>
 
-    <!-- НАГАДУВАННЯ МЕНЕДЖЕРАМ -->
+    <!-- ГОЛОВНЕ МЕНЮ — основні розділи -->
+    <div class="grid">
+      <button class="btn acc" onclick="go('promo')"><span class="ic">🔥</span>Акції</button>
+      <button class="btn acc" onclick="go('price')"><span class="ic">💰</span>Прайс</button>
+      <button class="btn acc" onclick="go('sets')"><span class="ic">🛒</span>Сети</button>
+      <button class="btn acc" onclick="go('types')"><span class="ic">🐠</span>Асортимент</button>
+      <button class="btn acc" onclick="go('grams')"><span class="ic">📏</span>Грамовка</button>
+      <button class="btn info-btn full" onclick="go('info')"><span class="ic">📋</span>Загальна інфа</button>
+    </div>
+
+  </div>
+
+  <!-- ПАНЕЛЬ: ЗАГАЛЬНА ІНФА -->
+  <div id="infoPanel" class="panel">
+    <button class="bk" onclick="back()">← Назад</button>
+    <div class="pt">📋 Загальна інфа</div>
     <div class="reminders">
       <div class="rem"><div class="rem-t">🤖 Чат-бот</div><div class="rem-s">Нагадуй клієнту, що є чат-бот — туди можна звертатися з питаннями.</div></div>
       <div class="rem"><div class="rem-t">🎁 Бренд-коробки</div><div class="rem-s">У нас є фірмові бренд-коробки — пропонуй як подарункове оформлення!</div></div>
     </div>
     <div class="grid">
-      <button class="btn acc" onclick="go('price')"><span class="ic">💰</span>Прайс</button>
-      <button class="btn acc" onclick="go('sets')"><span class="ic">🛒</span>Сети</button>
       <button class="btn acc" onclick="go('swap')"><span class="ic">🔄</span>Заміни в сетах</button>
-      <button class="btn" onclick="go('promo')"><span class="ic">🔥</span>Акції</button>
-      <button class="btn" onclick="go('types')"><span class="ic">🐠</span>Асортимент</button>
-      <button class="btn" onclick="go('grams')"><span class="ic">📏</span>Грамовка</button>
-
       <button class="btn" onclick="go('obj')"><span class="ic">💬</span>Заперечення</button>
       <button class="btn" onclick="go('upsell')"><span class="ic">🎯</span>Допродажі</button>
       <button class="btn" onclick="go('tips')"><span class="ic">⚡</span>Лайфхаки</button>
@@ -296,7 +306,6 @@ body::before{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%
       <button class="btn" onclick="go('faq')"><span class="ic">🔍</span>FAQ</button>
       <button class="btn vibe full" onclick="go('vibe')"><span class="ic">🏆</span>Ти топ! Заряджайся 💪</button>
     </div>
-
   </div>
 
   <!-- ПРАЙС -->
@@ -530,12 +539,18 @@ body::before{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%
       </div>
     </div>
     <div id="sets-gb" class="sets-section">
-      <div class="sc gb"><div class="st">Сет 1000 грн — Скло</div>
+      <div class="sc gb"><div class="st">Сет 998 КС — Скло</div>
         <div class="sr"><span class="si">Горбуша × 1</span><span class="sv">333 грн</span></div>
         <div class="sr"><span class="si">Форель × 1</span><span class="sv">333 грн</span></div>
-        <div class="sr"><span class="si">Осетр × 1</span><span class="sv">333 грн</span></div>
-        <div class="sr gift-row"><span class="si">🎁 Щука</span><span class="badge-gift">подарунок</span></div>
+        <div class="sr"><span class="si">Чорна (осетрова) × 1</span><span class="sv">332 грн</span></div>
+        <div class="sr gift-row"><span class="si">🎁 Щука + Крем-сир</span><span class="badge-gift">подарунок</span></div>
         <div class="sn">Доп: Лосось 350 грн, ГП 450(452) грн</div>
+      </div>
+      <div class="sc gb"><div class="st">Сет 1299 грн — Скло (чат-бот)</div>
+        <div class="sr"><span class="si">Горбуша × 1</span><span class="sv">433 грн</span></div>
+        <div class="sr"><span class="si">Форель × 1</span><span class="sv">433 грн</span></div>
+        <div class="sr"><span class="si">Чорна (осетрова) × 1</span><span class="sv">433 грн</span></div>
+        <div class="sr gift-row"><span class="si">🎁 Лосось + Кета + Веслоніс</span><span class="badge-gift">подарунок</span></div>
       </div>
       <div class="sc gb"><div class="st">Сет 959 грн — Пластик</div>
         <div class="sr"><span class="si">Горбуша × 1</span><span class="sv">320 грн</span></div>
@@ -545,10 +560,11 @@ body::before{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%
         <div class="sn">Доп: на вибір 350 грн</div>
       </div>
       <div class="sc gb"><div class="st">Сет 1250 грн — Скло</div>
-        <div class="sr"><span class="si">Горбуша × 1</span><span class="sv">416 грн</span></div>
-        <div class="sr"><span class="si">Форель × 1</span><span class="sv">416 грн</span></div>
-        <div class="sr"><span class="si">Лосось × 1</span><span class="sv">416 грн</span></div>
-        <div class="sr gift-row"><span class="si">🎁 Кета × 1</span><span class="badge-gift">подарунок</span></div>
+        <div class="sr"><span class="si">Кета × 1</span><span class="sv">313 грн</span></div>
+        <div class="sr"><span class="si">Лосось × 1</span><span class="sv">313 грн</span></div>
+        <div class="sr"><span class="si">Щука × 1</span><span class="sv">312 грн</span></div>
+        <div class="sr"><span class="si">Філе лосося 300г</span><span class="sv">312 грн</span></div>
+        <div class="sr gift-row"><span class="si">🎁 Крем-сир</span><span class="badge-gift">подарунок</span></div>
         <div class="sn">Доп: на вибір 350 грн</div>
       </div>
       <div class="sc gb"><div class="st">Сет 1380 грн — Пластик</div>
@@ -1271,22 +1287,6 @@ updateIndepCountdown();
       layer.appendChild(f);
     }
   }
-  // --- Дід Мороз: виїзд + клік ---
-  const santa=document.getElementById('santa'), sIn=document.getElementById('santa-in'), bubble=document.getElementById('santa-bubble');
-  if(santa&&sIn){
-    setTimeout(()=>sIn.classList.add('in'), 900);
-  }
-  const phrases=['Хо-хо-хо! З наступаючим! ❄️','З Новим роком! 🎄','Гарних продажів! 🎁','Свята вже близько! ✨'];
-  function showBubble(txt){
-    if(!bubble)return;
-    bubble.textContent=txt;
-    const r=santa.getBoundingClientRect();
-    bubble.style.left=(r.left+r.width-10)+'px';
-    bubble.style.top=(r.top-6)+'px';
-    bubble.classList.add('show');
-    clearTimeout(showBubble._t);
-    showBubble._t=setTimeout(()=>bubble.classList.remove('show'),2600);
-  }
   // --- Jingle Bells (Web Audio) ---
   let actx=null;
   function tone(freq,start,dur){
@@ -1311,12 +1311,60 @@ updateIndepCountdown();
       notes.forEach(([f,d])=>{tone(f,t,d*0.92);t+=d;});
     }catch(e){}
   }
-  window.santaClick=function(){
-    showBubble(phrases[Math.floor(Math.random()*phrases.length)]);
-    playJingle();
+  // --- Бічний декор: тільки сніжинки (густо) на широких екранах ---
+  function fillSide(el){
+    if(!el)return;
+    const glyphs=['❄','❅','❆'];
+    for(let i=0;i<14;i++){
+      const s=document.createElement('span');
+      s.className='flake';
+      s.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+      s.style.position='absolute';
+      s.style.left=(Math.random()*130)+'px';
+      s.style.top='-24px';
+      s.style.color='#cfe2f3';
+      s.style.fontSize=(10+Math.random()*14)+'px';
+      s.style.opacity=(0.4+Math.random()*0.4).toFixed(2);
+      s.style.setProperty('--drift',(Math.random()*40-20).toFixed(0)+'px');
+      s.style.animation='snow-fall '+(7+Math.random()*8).toFixed(1)+'s linear infinite';
+      s.style.animationDelay=(-Math.random()*10).toFixed(1)+'s';
+      el.appendChild(s);
+    }
+  }
+  fillSide(document.getElementById('sideL'));
+  fillSide(document.getElementById('sideR'));
+
+  // окрема кнопка музики
+  let musicOn=false, loopTimer=null;
+  const JINGLE_LEN=11.5; // приблизна тривалість фрази, сек
+  window.toggleXmasMusic=function(){
+    const btn=document.getElementById('xmas-music');
+    if(musicOn){
+      musicOn=false; clearTimeout(loopTimer);
+      if(actx)actx.suspend();
+      btn.classList.remove('playing'); btn.textContent='🔔';
+      return;
+    }
+    musicOn=true;
+    btn.classList.add('playing'); btn.textContent='🔇';
+    const loop=()=>{ if(!musicOn)return; playJingle(); loopTimer=setTimeout(loop, JINGLE_LEN*1000); };
+    loop();
   };
-  // облачко з привітанням при появі
-  if(santa)setTimeout(()=>showBubble('Хо-хо-хо! З наступаючим! ❄️'), 1700);
+  // --- 🎅 Дід Мороз: клік -> привітання ---
+  const santa=document.getElementById('santa'), sBub=document.getElementById('santa-bubble');
+  const santaPhrases=['Хо-хо-хо! З наступаючим! ❄️','З Новим роком! 🎄','Гарних продажів! 🎁','Свята вже близько! ✨'];
+  function santaBubble(txt){
+    if(!sBub||!santa)return;
+    sBub.textContent=txt;
+    const r=santa.getBoundingClientRect();
+    sBub.style.left=(r.left+r.width-6)+'px';
+    sBub.style.top=(r.top-4)+'px';
+    sBub.classList.add('show');
+    clearTimeout(santaBubble._t);
+    santaBubble._t=setTimeout(()=>sBub.classList.remove('show'),2400);
+  }
+  window.santaClick=function(){ santaBubble(santaPhrases[Math.floor(Math.random()*santaPhrases.length)]); };
+  if(santa)setTimeout(()=>santaBubble('Хо-хо-хо! З наступаючим! ❄️'), 1600);
 })();
 </script>
 </body>
