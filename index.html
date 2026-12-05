@@ -20,6 +20,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .btn{background:#fff;border:1px solid #f2d0bc;border-radius:15px;padding:18px 12px;cursor:pointer;text-align:center;font-size:13px;font-weight:600;color:#2a1a12;box-shadow:0 2px 8px rgba(196,60,25,.06);width:100%;transition:all .15s}
 .btn:active{transform:scale(.96)}
 .btn .ic{font-size:26px;display:block;margin-bottom:6px}
+.btn .bd{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:5px;line-height:1.35}
 .btn.acc{background:linear-gradient(135deg,#fe8b26,#f43313);border-color:#f43313;color:#fff}
 .btn.fish{background:linear-gradient(135deg,#e6fff2,#d6ffe8);border:2px solid #2e9e5b;color:#1e7a45}
 .btn.full{grid-column:span 2}
@@ -275,12 +276,12 @@ body::before{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%
 
     <!-- ГОЛОВНЕ МЕНЮ — основні розділи -->
     <div class="grid">
-      <button class="btn acc" onclick="go('price')"><span class="ic">💰</span>Прайс</button>
-      <button class="btn acc" onclick="go('sets')"><span class="ic">🛒</span>Сети</button>
-      <button class="btn acc" onclick="go('promo')"><span class="ic">🔥</span>Акції</button>
-      <button class="btn acc" onclick="go('types')"><span class="ic">🐠</span>Асортимент</button>
-      <button class="btn acc" onclick="go('grams')"><span class="ic">📏</span>Грамовка</button>
-      <button class="btn info-btn full" onclick="go('info')"><span class="ic">📋</span>Загальна інфа</button>
+      <button class="btn acc" onclick="go('price')"><span class="ic">💰</span>Прайс<span class="bd">Ціни на банки та рибу окремо — щоб зібрати набір самостійно</span></button>
+      <button class="btn acc" onclick="go('sets')"><span class="ic">🛒</span>Сети<span class="bd">Готові набори</span></button>
+      <button class="btn acc" onclick="go('promo')"><span class="ic">🔥</span>Акції<span class="bd">Якщо збираєш набір самостійно</span></button>
+      <button class="btn acc" onclick="go('types')"><span class="ic">🐠</span>Асортимент<span class="bd">Яка риба та ікра в нас є</span></button>
+      <button class="btn acc" onclick="go('grams')"><span class="ic">📏</span>Грамовка<span class="bd">Вага кожного виду ікри</span></button>
+      <button class="btn info-btn full" onclick="go('info')"><span class="ic">📋</span>Загальна інфа<span class="bd">Чат-бот, заперечення, допродажі, лайфхаки та інше</span></button>
     </div>
 
   </div>
@@ -321,6 +322,7 @@ body::before{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%
       <button class="db active" onclick="setDisc(0,this)">Повна</button>
       <button class="db" onclick="setDisc(5,this)">-5%</button>
       <button class="db" onclick="setDisc(7,this)">-7%</button>
+      <button class="db" style="background:#e13a26;color:#fff;border-color:#c0281a;font-weight:800" onclick="setDisc(20,this)">🔥 -20%</button>
     </div>
     <div id="priceContent"></div>
     <div class="warn" id="priceWarn"></div>
@@ -358,6 +360,50 @@ body::before{content:'';position:fixed;top:50%;left:50%;transform:translate(-50%
       <button class="stb gbtn" onclick="setSetsTab('gb',this)">🔥 Гарячий відділ</button>
     </div>
     <div id="sets-nov" class="sets-section active">
+      <div class="sc" style="border-left:3px solid #111;background:#fffbe9">
+        <span class="sale-flag">SALE</span>
+        <div class="st">✨ Сет 1499 грн — Пластик</div>
+        <div class="sr"><span class="si">Лосось × 2</span><span class="sv">374 грн/шт</span></div>
+        <div class="sr"><span class="si">Кета × 2</span><span class="sv">373 грн/шт</span></div>
+        <div class="sr gift-row"><span class="si">🎁 Веслоніс × 2</span><span class="badge-gift">подарунок</span></div>
+        <div class="sn">Сума замовлення — 1499 грн • пластик • доставка платна</div>
+      </div>
+      <div class="sc" style="border-left:3px solid #111;background:#fffbe9">
+        <span class="sale-flag">SALE</span>
+        <div class="st">✨ Сет 1650 грн — Пластик, безпл. дост.</div>
+        <div class="sr"><span class="si">Кижуч</span><span class="sv">500 грн</span></div>
+        <div class="sr"><span class="si">Лосось</span><span class="sv">500 грн</span></div>
+        <div class="sr"><span class="si">Тунець 300г / Лосось 300г</span><span class="sv">400 грн</span></div>
+        <div class="sr"><span class="si">Рибна ковбаса</span><span class="sv">250 грн</span></div>
+        <div class="sr gift-row"><span class="si">🎁 Кета</span><span class="badge-gift">подарунок</span></div>
+        <div class="sn">Сума замовлення — 1650 грн • пластик</div>
+      </div>
+      <div class="sc" style="border-left:3px solid #111;background:#fffbe9">
+        <span class="sale-flag">SALE</span>
+        <div class="st">✨ Сет 1788 грн — Скло, безпл. дост.</div>
+        <div class="sr"><span class="si">Горбуша Преміум</span><span class="sv">596 грн</span></div>
+        <div class="sr"><span class="si">Кета Преміум</span><span class="sv">595 грн</span></div>
+        <div class="sr"><span class="si">Форель лімітка</span><span class="sv">596 грн</span></div>
+        <div class="sr gift-row"><span class="si">🎁 Чорна Преміум</span><span class="badge-gift">подарунок</span></div>
+        <div class="sn">Сума замовлення — 1788 грн • скло</div>
+      </div>
+      <div class="sc" style="border-left:3px solid #111;background:#fffbe9">
+        <span class="sale-flag">SALE</span>
+        <div class="st">✨ Сет 1750 грн — Скло, безпл. дост.</div>
+        <div class="sr"><span class="si">Рибний рулет</span><span class="sv">499 грн</span></div>
+        <div class="sr"><span class="si">Рибна ковбаса</span><span class="sv">209 грн</span></div>
+        <div class="sr"><span class="si">Лосось (скло) × 2</span><span class="sv">519 грн</span></div>
+        <div class="sr gift-row"><span class="si">🎁 Нерка (скло)</span><span class="badge-gift">подарунок</span></div>
+        <div class="sn">Сума замовлення — 1750 грн • скло</div>
+      </div>
+      <div class="sc" style="border-left:3px solid #111;background:#fffbe9">
+        <span class="sale-flag">SALE</span>
+        <div class="st">✨ Сет 1500 грн — Скло, безпл. дост.</div>
+        <div class="sr"><span class="si">Лосось+Веслоніс+Кета+Щука+Кижуч+Нерка</span><span class="sv">214 грн/шт</span></div>
+        <div class="sr"><span class="si">Рибна ковбаса</span><span class="sv">214 грн</span></div>
+        <div class="sr gift-row"><span class="si">🎁 Крем-сир із зеленню</span><span class="badge-gift">подарунок</span></div>
+        <div class="sn">Сума замовлення — 1500 грн • скло</div>
+      </div>
       <div class="sc" style="border-left:3px solid #111;background:#fffbe9">
         <span class="sale-flag">SALE</span>
         <div class="st">✨ Набір 1896 грн — Скло, безпл. дост.</div>
@@ -1045,8 +1091,8 @@ function setTab(t,b){
   cTab=t;
   document.querySelectorAll('.tb').forEach(x=>x.classList.remove('active'));
   b.classList.add('active');
-  // ХХЛ не бере участь в акції ЧП — скидаємо на повну
-  if(t==='xxl' && cDisc===15){
+  // ХХЛ не бере участь у знижці -20% — скидаємо на повну
+  if(t==='xxl' && cDisc===20){
     cDisc=0;
     document.querySelectorAll('.db').forEach(x=>x.classList.remove('active'));
     const full=document.querySelector('.db');
@@ -1159,12 +1205,12 @@ const warnings={
 
 function gp(item){
   if(item.sep)return null;
-  if(cDisc===15)return item.bf?item.bf:Math.round(item.b*0.85);
+  if(cDisc===20)return item.p?Math.round(item.b*0.8):null; // -20% лише для преміум
   return cDisc===0?item.b:cDisc===5?item.d5:item.d7;
 }
 function renderPrice(){
   const data=prices[cTab];
-  const lbl=cDisc===0?'Ціна':cDisc===5?'Ціна -5%':cDisc===15?'🖤 Ціна -15%':'Ціна -7%';
+  const lbl=cDisc===0?'Ціна':cDisc===5?'Ціна -5%':cDisc===20?'🔥 Ціна -20%':'Ціна -7%';
   let h=`<table class="ptbl"><thead><tr><th>Продукт</th><th>Об'єм</th><th>${lbl}</th></tr></thead><tbody>`;
   data.forEach(item=>{
     if(item.sep){
@@ -1188,8 +1234,6 @@ function renderPrice(){
   if(cTab==='fish'){warnEl.style.background='#eafff4';warnEl.style.borderColor='#b8e8ce';warnEl.style.color='#1e9e55';}
   else{warnEl.style.background='';warnEl.style.borderColor='';warnEl.style.color='';}
   // Кнопка ЧП — для всіх відділів, крім ХХЛ (там акція 1=2)
-  const bfBtn=document.getElementById('bfDiscBtn');
-  if(bfBtn)bfBtn.style.display=(cTab==='xxl')?'none':'';
 }
 
 function setSetsTab(tab,btn){
